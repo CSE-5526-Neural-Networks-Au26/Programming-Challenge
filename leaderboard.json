@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05 17:54 UTC",
+  "generated_at": "2026-12-05 17:56 UTC",
   "baseline_f1": 0.4276,
   "metric": "weighted F1 (public test set)",
   "team_count": 7,
@@ -11,7 +11,7 @@
       "delta_pct": 61.97,
       "beats_baseline": true,
       "is_baseline": false,
-      "submitted_at": "2026-12-05T12:54:19-05:00"
+      "submitted_at": "2026-12-05T12:55:41-05:00"
     },
     {
       "rank": 2,
