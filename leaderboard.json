@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11 23:21 UTC",
+  "generated_at": "2026-12-12 00:57 UTC",
   "baseline_f1": 0.4276,
   "metric": "weighted F1 (public test set)",
   "team_count": 10,
@@ -33,21 +33,21 @@
     },
     {
       "rank": 4,
+      "team_name": "Group 1",
+      "weighted_f1": 0.68,
+      "delta_pct": 59.03,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": "2026-12-11T19:57:29-05:00"
+    },
+    {
+      "rank": 5,
       "team_name": "Group 7",
       "weighted_f1": 0.6629,
       "delta_pct": 55.03,
       "beats_baseline": true,
       "is_baseline": false,
       "submitted_at": "2026-12-11T15:41:23-05:00"
-    },
-    {
-      "rank": 5,
-      "team_name": "Group 1",
-      "weighted_f1": 0.6214,
-      "delta_pct": 45.32,
-      "beats_baseline": true,
-      "is_baseline": false,
-      "submitted_at": "2026-12-11T18:09:09-05:00"
     },
     {
       "rank": 6,
