@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>SER Challenge</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -243,18 +244,19 @@
 <main class="wrap">
 
   <section id="leaderboard">
-    <h2><span class="num">01</span> Public Leaderboard</h2>
+    <h2><span class="num">01</span> <span id="lbTitle">Public Leaderboard</span></h2>
+    <div class="seg" id="dsSeg" role="group" aria-label="Which leaderboard" style="margin-top:12px"><button data-ds="public" aria-pressed="true">Public test</button><button data-ds="hidden" aria-pressed="false">Hidden test</button></div>
     <div class="lb-head">
       <div class="lb-stat"><span class="k">Teams</span><span class="v" id="sTeams">—</span></div>
       <div class="lb-stat"><span class="k">Baseline F1</span><span class="v" id="sBase">—</span></div>
       <div class="lb-stat"><span class="k">Top F1</span><span class="v" id="sTop">—</span></div>
       <div class="lb-stat"><span class="k">Updated</span><span class="v" id="sUpd" style="font-size:14px">—</span></div>
     </div>
-    <div class="lb-note">● Ranks the <b>&nbsp;public&nbsp;</b> test set only. Your grade is decided on the hidden test set.</div>
+    <div class="lb-note" id="lbNote">● Ranks the <b>&nbsp;public&nbsp;</b> test set only. Your grade is decided on the hidden test set.</div>
 
     <div class="lb-controls">
       <input id="lbSearch" type="search" placeholder="Filter by team name…" aria-label="Filter teams">
-      <div class="seg" role="group" aria-label="Sort by">
+      <div class="seg" id="sortSeg" role="group" aria-label="Sort by">
         <button data-sort="f1" aria-pressed="true">Score</button>
         <button data-sort="name" aria-pressed="false">Name</button>
         <button data-sort="recent" aria-pressed="false">Recent</button>
@@ -592,7 +594,10 @@ clip_000003,neutral</pre>
   // next to index.html (same repo + GitHub Pages). To host the page in a
   // different repo, point this at the raw JSON, e.g.
   //   "https://raw.githubusercontent.com/<org>/<leaderboard-repo>/main/leaderboard.json"
-  const LEADERBOARD_URL = "./leaderboard.json";
+  const LEADERBOARD_URLS = {
+    public: "./leaderboard.json",
+    hidden: "./hidden_leaderboard.json",
+  };
 
   // Links used by the chips. Edit these to match your org/repos.
   const LINKS = {
@@ -633,7 +638,7 @@ clip_000003,neutral</pre>
   });
 
   /* ---- leaderboard ---------------------------------------------------- */
-  let TEAMS=[], SORT="f1", Q="";
+  let TEAMS=[], SORT="f1", Q="", DATASET="public";
   const body=document.getElementById("lbBody"), table=document.getElementById("lbTable"),
         state=document.getElementById("lbState"), foot=document.getElementById("lbFoot");
 
@@ -691,17 +696,35 @@ clip_000003,neutral</pre>
       : "";
   }
 
-  document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
-    document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed","false"));
+  document.querySelectorAll("#sortSeg button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("#sortSeg button").forEach(x=>x.setAttribute("aria-pressed","false"));
     b.setAttribute("aria-pressed","true"); SORT=b.dataset.sort; render();
   }));
   document.getElementById("lbSearch").addEventListener("input",e=>{Q=e.target.value.toLowerCase().trim();render();});
 
-  fetch(LEADERBOARD_URL,{cache:"no-store"})
-    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
-    .then(d=>{TEAMS=d.teams||[];setStats(d);render();})
-    .catch(()=>{ state.hidden=false; table.hidden=true;
-      state.innerHTML='Could not load <span class="inlinecode">leaderboard.json</span> yet. Once it is published next to this page, standings appear here automatically.'; });
+  const lbNote=document.getElementById("lbNote"), lbTitle=document.getElementById("lbTitle");
+  const COPY={
+    public:{ title:"Public Leaderboard", note:'● Ranks the <b>&nbsp;public&nbsp;</b> test set only. Your grade is decided on the hidden test set.' },
+    hidden:{ title:"Hidden Test Leaderboard", note:'● Final standings on the <b>&nbsp;hidden&nbsp;</b> test set used for grading.' },
+  };
+  function loadBoard(){
+    lbTitle.textContent=COPY[DATASET].title;
+    lbNote.innerHTML=COPY[DATASET].note;
+    state.hidden=false; table.hidden=true; foot.textContent="";
+    state.innerHTML='<span class="spin"></span>Loading leaderboard…';
+    fetch(LEADERBOARD_URLS[DATASET],{cache:"no-store"})
+      .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(d=>{TEAMS=d.teams||[];setStats(d);render();})
+      .catch(()=>{ state.hidden=false; table.hidden=true;
+        state.innerHTML = DATASET==="hidden"
+          ? 'The hidden-test results aren\'t posted yet — they appear here once grading is finalized.'
+          : 'Could not load <span class="inlinecode">leaderboard.json</span> yet. Once it is published next to this page, standings appear here automatically.'; });
+  }
+  document.querySelectorAll("#dsSeg button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("#dsSeg button").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true"); DATASET=b.dataset.ds; loadBoard();
+  }));
+  loadBoard();
 
   /* ---- in-page submission: validate locally, then submit via the Worker -- */
   // Paste your deployed Cloudflare Worker URL here (must end in /submit):
@@ -803,3 +826,5 @@ clip_000003,neutral</pre>
     }
   });
 </script>
+
+</body></html>
