@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 01:06 UTC",
+  "generated_at": "2026-12-14 02:57 UTC",
   "baseline_f1": 0.4276,
   "metric": "weighted F1 (public test set)",
   "team_count": 16,
@@ -96,6 +96,15 @@
     },
     {
       "rank": 11,
+      "team_name": "Group 10",
+      "weighted_f1": 0.6837,
+      "delta_pct": 59.89,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": "2026-12-13T21:56:46-05:00"
+    },
+    {
+      "rank": 12,
       "team_name": "Group 5",
       "weighted_f1": 0.6652,
       "delta_pct": 55.57,
@@ -104,7 +113,7 @@
       "submitted_at": "2026-12-13T18:26:44-05:00"
     },
     {
-      "rank": 12,
+      "rank": 13,
       "team_name": "Group 18",
       "weighted_f1": 0.6516,
       "delta_pct": 52.39,
@@ -113,22 +122,13 @@
       "submitted_at": "2026-12-12T15:36:04-05:00"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "team_name": "Group 2",
       "weighted_f1": 0.6467,
       "delta_pct": 51.24,
       "beats_baseline": true,
       "is_baseline": false,
       "submitted_at": "2026-12-13T19:10:51-05:00"
-    },
-    {
-      "rank": 14,
-      "team_name": "Group 10",
-      "weighted_f1": 0.6256,
-      "delta_pct": 46.3,
-      "beats_baseline": true,
-      "is_baseline": false,
-      "submitted_at": "2026-12-13T17:10:32-05:00"
     },
     {
       "rank": 15,
