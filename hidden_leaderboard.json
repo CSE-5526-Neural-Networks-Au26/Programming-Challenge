@@ -1,0 +1,188 @@
+{
+  "generated_at": "2026-12-14 21:58 UTC",
+  "baseline_f1": 0.4453,
+  "metric": "weighted F1 (hidden test set)",
+  "team_count": 20,
+  "teams": [
+    {
+      "rank": 1,
+      "team_name": "Group 4",
+      "weighted_f1": 0.7493,
+      "delta_pct": 68.27,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 2,
+      "team_name": "Group 13",
+      "weighted_f1": 0.7337,
+      "delta_pct": 64.77,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 3,
+      "team_name": "Group 15",
+      "weighted_f1": 0.7331,
+      "delta_pct": 64.63,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 4,
+      "team_name": "Group 11",
+      "weighted_f1": 0.7277,
+      "delta_pct": 63.42,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 5,
+      "team_name": "Group 12",
+      "weighted_f1": 0.7163,
+      "delta_pct": 60.86,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 6,
+      "team_name": "Group 8",
+      "weighted_f1": 0.7137,
+      "delta_pct": 60.27,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 7,
+      "team_name": "Group 7",
+      "weighted_f1": 0.712,
+      "delta_pct": 59.89,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 8,
+      "team_name": "Group 9",
+      "weighted_f1": 0.7061,
+      "delta_pct": 58.57,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 9,
+      "team_name": "Group 16",
+      "weighted_f1": 0.7033,
+      "delta_pct": 57.94,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 10,
+      "team_name": "Group 1",
+      "weighted_f1": 0.6991,
+      "delta_pct": 57.0,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 11,
+      "team_name": "Group 3",
+      "weighted_f1": 0.6943,
+      "delta_pct": 55.92,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 12,
+      "team_name": "Group 18",
+      "weighted_f1": 0.6934,
+      "delta_pct": 55.72,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 13,
+      "team_name": "Group 2",
+      "weighted_f1": 0.6917,
+      "delta_pct": 55.33,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 14,
+      "team_name": "Group 10",
+      "weighted_f1": 0.6886,
+      "delta_pct": 54.64,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 15,
+      "team_name": "Group 14",
+      "weighted_f1": 0.6637,
+      "delta_pct": 49.05,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 16,
+      "team_name": "Group 6",
+      "weighted_f1": 0.66,
+      "delta_pct": 48.21,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 17,
+      "team_name": "Group 5",
+      "weighted_f1": 0.6461,
+      "delta_pct": 45.09,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 18,
+      "team_name": "Group 17",
+      "weighted_f1": 0.5928,
+      "delta_pct": 33.12,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 19,
+      "team_name": "Group 0",
+      "weighted_f1": 0.5562,
+      "delta_pct": 24.9,
+      "beats_baseline": true,
+      "is_baseline": false,
+      "submitted_at": null
+    },
+    {
+      "rank": 20,
+      "team_name": "baseline",
+      "weighted_f1": 0.4453,
+      "delta_pct": 0.0,
+      "beats_baseline": false,
+      "is_baseline": true,
+      "submitted_at": null
+    }
+  ]
+}
